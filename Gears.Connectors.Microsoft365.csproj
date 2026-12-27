@@ -12,6 +12,8 @@
     <RootNamespace>Gears.Connectors.Microsoft365</RootNamespace>
     <Description>The Gears OneDrive and SharePoint connector: a OneDrive or a SharePoint document library as connected storage, with Entra ID app and sign-in credentials, site, library and folder pickers and nodes. Install it in Gears from Administration › Settings › Connectors.</Description>
     <PackageTags>gears;gears-connector;onedrive;sharepoint;microsoft-365</PackageTags>
+    <!-- The tests are a project of their own, below this one. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
