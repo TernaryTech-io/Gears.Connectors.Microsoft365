@@ -18,6 +18,6 @@
     <PackageProjectUrl>https://github.com/TernaryTech-io/Gears.Connectors.Microsoft365</PackageProjectUrl>
     <RepositoryUrl>https://github.com/TernaryTech-io/Gears.Connectors.Microsoft365</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>gears;gears-connector</PackageTags>
+    <PackageTags>gears;gears-connector;m365</PackageTags>
   </PropertyGroup>
 </Project>
