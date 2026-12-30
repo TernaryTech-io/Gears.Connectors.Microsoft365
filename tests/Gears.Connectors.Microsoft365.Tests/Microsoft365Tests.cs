@@ -84,8 +84,11 @@ public class Microsoft365Tests
         Assert.Equal("OneDrive and SharePoint", connector.Name);
         Assert.Equal(["microsoft-app", "microsoft-personal", "microsoft-sign-in"], connector.Credentials.Order(StringComparer.Ordinal));
         Assert.Equal([Microsoft365Connector.StorageKind], connector.Storages);
-        Assert.Equal([Microsoft365Connector.Drives, Microsoft365Connector.Folders, Microsoft365Connector.Sites], connector.Options.Order(StringComparer.Ordinal));
-        Assert.Equal(["microsoft-365.export-pdf", "microsoft-365.set-columns", "microsoft-365.share-link"], connector.NodeTypes.Order(StringComparer.Ordinal));
+        Assert.Equal([Microsoft365Connector.Drives, Microsoft365Connector.Folders, Microsoft365Connector.Sites, Microsoft365Connector.Tables,
+            Microsoft365Connector.Workbooks, Microsoft365Connector.Worksheets], connector.Options.Order(StringComparer.Ordinal));
+        Assert.Equal(["excel.add-sheet", "excel.append-or-update-row", "excel.append-row", "excel.clear-sheet", "excel.convert-table", "excel.create-table",
+            "excel.delete-rows", "excel.delete-sheet", "excel.delete-table", "excel.delete-workbook", "excel.get-columns", "excel.get-rows", "excel.get-sheets",
+            "excel.get-workbooks", "excel.update-row", "microsoft-365.export-pdf", "microsoft-365.set-columns", "microsoft-365.share-link"], connector.NodeTypes.Order(StringComparer.Ordinal));
         var kind = Registry.StorageKind(Microsoft365Connector.StorageKind)!;
         Assert.Equal("microsoft-app,microsoft-sign-in,microsoft-personal", kind.Credentials);
         Assert.Equal(Microsoft365Connector.Sites, kind.Settings.Single(f => f.Name == "site").Source);

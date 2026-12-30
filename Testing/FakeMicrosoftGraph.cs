@@ -94,7 +94,7 @@ public sealed class FakeGraphDrive
 /// point credentials at <see cref="ApiUrl"/> and <see cref="LoginUrl"/>; a test's web host can
 /// also pass requests to it (any host works: it reads only the path).
 /// </summary>
-public sealed class FakeMicrosoftGraph : HttpMessageHandler
+public sealed partial class FakeMicrosoftGraph : HttpMessageHandler
 {
     /// <summary>Graph's address in the fake.</summary>
     public const string ApiUrl = "https://graph.fake.test/v1.0/";
@@ -356,6 +356,13 @@ public sealed class FakeMicrosoftGraph : HttpMessageHandler
         }
         if (decoded.StartsWith("sites/", StringComparison.Ordinal))
             return Site(decoded["sites/".Length..], query, api);
+        if (decoded.StartsWith("shares/u!", StringComparison.Ordinal))
+        {
+            var encoded = decoded["shares/u!".Length..].Split('/')[0].Replace('-', '+').Replace('_', '/');
+            var address = Encoding.UTF8.GetString(Convert.FromBase64String(encoded.PadRight((encoded.Length + 3) / 4 * 4, '=')));
+            var shared = _items.Values.FirstOrDefault(i => i.Live && address == $"https://{SharePointHost}/drives/{i.DriveId}/{i.Id}");
+            return shared is null ? throw new FakeGraphError(HttpStatusCode.NotFound, "itemNotFound", "The sharing link no longer exists, or you do not have permission to access it.") : Json(ItemJson(shared));
+        }
         if (decoded.StartsWith("drives/", StringComparison.Ordinal))
             return Drive(method, decoded["drives/".Length..], path, query, body, api);
         throw NotFound(decoded);
@@ -485,6 +492,8 @@ public sealed class FakeMicrosoftGraph : HttpMessageHandler
         var next = tail.IndexOf('/');
         var id = next < 0 ? tail : tail[..next];
         var verb = next < 0 ? "" : tail[(next + 1)..];
+        if (verb.StartsWith("workbook/", StringComparison.Ordinal))
+            return Workbook(Live(driveId, id), method, verb["workbook/".Length..], body);
         return (verb, method) switch
         {
             ("", "GET") => Json(ItemJson(Live(driveId, id))),

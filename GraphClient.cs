@@ -681,6 +681,22 @@ public sealed class GraphClient : IDisposable
         return await response.Content.ReadFromJsonAsync<GraphItem>(Json, token) ?? throw new GraphException(response.StatusCode, null, "Microsoft Graph answered with no item.");
     }
 
+    /// <summary>A call whose answer is read as it is: a workbook's cells. Nulls in the body are sent.</summary>
+    internal async Task<JsonObject> CallAsync(HttpMethod method, string address, JsonObject? body, CancellationToken token)
+    {
+        using var request = new HttpRequestMessage(method, address);
+        if (body is not null)
+            request.Content = new StringContent(body.ToJsonString(), Encoding.UTF8, "application/json");
+        using var response = await _http.SendAsync(request, token);
+        await EnsureAsync(response, token);
+        var text = await response.Content.ReadAsStringAsync(token);
+        return text.Length == 0 ? [] : JsonNode.Parse(text) as JsonObject ?? [];
+    }
+
+    /// <summary>The file or folder an address is for: a sharing link, or where it's open in the browser. Null when there's none.</summary>
+    public Task<GraphItem?> SharedAsync(string address, CancellationToken token = default)
+        => GetOrNullAsync<GraphItem>($"shares/u!{Convert.ToBase64String(Encoding.UTF8.GetBytes(address)).TrimEnd('=').Replace('/', '_').Replace('+', '-')}/driveItem", token);
+
     private async Task<T?> GetOrNullAsync<T>(string address, CancellationToken token) where T : class
     {
         using var response = await _http.GetAsync(address, token);

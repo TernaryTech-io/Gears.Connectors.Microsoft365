@@ -2,7 +2,7 @@ using Gears.Connectors;
 using Gears.Connectors.Microsoft365;
 
 [assembly: GearsConnector("OneDrive and SharePoint", Key = Microsoft365Connector.Key, Icon = "brand-onedrive",
-    Description = "A OneDrive or a SharePoint document library as connected storage, with site, library and folder pickers and nodes.",
+    Description = "A OneDrive or a SharePoint document library as connected storage, Excel workbooks as External Data Sources, and nodes for both.",
     DocsUrl = "https://learn.microsoft.com/graph/api/resources/onedrive")]
 
 namespace Gears.Connectors.Microsoft365;
@@ -24,6 +24,21 @@ public static class Microsoft365Connector
 
     /// <summary>The folder picker's key.</summary>
     public const string Folders = "microsoft-365.folders";
+
+    /// <summary>The External Data Source kind's key.</summary>
+    public const string ExcelKind = "Excel";
+
+    /// <summary>The Excel workbook picker's key.</summary>
+    public const string Workbooks = "microsoft-365.workbooks";
+
+    /// <summary>The picker's key for a workbook's sheets.</summary>
+    public const string Worksheets = "microsoft-365.worksheets";
+
+    /// <summary>The picker's key for a workbook's Excel tables.</summary>
+    public const string Tables = "microsoft-365.tables";
+
+    /// <summary>What the Excel nodes' credential picker takes: Microsoft Graph opens workbooks only for a person with a work or school account.</summary>
+    public const string ExcelCredentialKinds = MicrosoftSignInCredentials.Shape;
 
     /// <summary>What a node's credential picker takes: any Microsoft shape.</summary>
     public const string CredentialKinds = MicrosoftAppCredentials.Shape + "," + MicrosoftSignInCredentials.Shape + "," + MicrosoftPersonalCredentials.Shape;
